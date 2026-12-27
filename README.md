@@ -4,7 +4,10 @@ A single-page resume site built with **React (JavaScript), Vite and react-router
 BootstrapMade *MyResume* template and published to **GitHub Pages** with GitHub Actions.
 
 - Sections: hero (typed headline), about, stats, resume timeline, skills, services, blog, contact.
-- Blog: Markdown posts with tag filters (`/blog`, `/blog/<slug>`).
+- Blog: Markdown posts with tag filters (`/blog`, `/blog/<slug>`). The home page shows the newest posts in a looping
+  carousel (it pauses on hover and focus, has a pause button and arrow-key control, and stays still if the visitor
+  prefers reduced motion); "View all posts" opens the full list. `blog.latestCount` in `site.json` sets how many
+  posts rotate in the carousel.
 - Content lives in data files, not in components: edit `src/content/*.json` and `src/content/blog/*.md`.
 - `/admin`: an in-browser editor that commits content changes to GitHub (see [Using /admin](#using-admin)).
 
@@ -167,9 +170,9 @@ meantime, GitHub refuses the write and the page asks you to reload instead of ov
   Contact; a 10-digit number gets the `+91` prefix, a number typed with `+` is used as typed). Set `"showPhone": false`
   in `site.json` (or switch it off in `/admin`) to hide it everywhere.
 - **Stats.** The four numbers come from the resume text. Check each is something you are happy to state.
-- **Blog post.** The first post describes a real repository, but its Docker and App Runner steps are marked
-  "inferred, please review" because the repository has no Dockerfile. Check them, run them if you can, then edit or remove
-  the marked parts.
+- **Blog posts.** The four posts were written from the files in the repositories they describe. In the App Runner post,
+  the Docker and App Runner steps are marked "inferred, please review" because that repository has no Dockerfile. Check
+  them, run them if you can, then edit or remove the marked parts.
 - **Page title and description for search engines.** `index.html` holds static fallbacks; the home page sets its own
   title at runtime.
 - **Custom domain.** Add it under Settings → Pages. If you use one, the base path becomes `/`, which the workflow does

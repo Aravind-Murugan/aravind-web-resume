@@ -88,7 +88,7 @@ const siteSchema = {
       fields: {
         title: str('Title'),
         intro: text('Intro'),
-        latestCount: { type: 'number', label: 'Posts shown on the home page' },
+        latestCount: { type: 'number', label: 'Posts in the home page carousel' },
       },
     },
     contact: {

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { posts, site } from '../lib/content.js';
 import SectionTitle from './SectionTitle.jsx';
-import BlogCard from './BlogCard.jsx';
+import BlogCarousel from './BlogCarousel.jsx';
 
 export default function BlogSection() {
-  const count = Number.isInteger(site.blog.latestCount) && site.blog.latestCount > 0 ? site.blog.latestCount : 3;
+  // How many of the newest posts rotate in the carousel; "View all posts" lists every one of them.
+  const count = Number.isInteger(site.blog.latestCount) && site.blog.latestCount > 0 ? site.blog.latestCount : 6;
   const latest = posts.slice(0, count);
 
   return (
@@ -15,16 +16,12 @@ export default function BlogSection() {
         {latest.length === 0 ? (
           <p className="text-center">No posts yet.</p>
         ) : (
-          <div className="row gy-4">
-            {latest.map((post, i) => (
-              <div className="col-lg-4 col-md-6" key={post.slug}>
-                <BlogCard post={post} delay={((i % 3) + 1) * 100} />
-              </div>
-            ))}
+          <div data-aos="fade-up" data-aos-delay="100">
+            <BlogCarousel posts={latest} />
           </div>
         )}
 
-        <div className="text-center mt-5" data-aos="fade-up">
+        <div className="text-center mt-4" data-aos="fade-up">
           <Link to="/blog" className="btn-pill">
             View all posts
           </Link>

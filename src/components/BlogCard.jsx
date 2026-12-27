@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom';
 import { formatDate } from '../lib/content.js';
 
-export default function BlogCard({ post, delay = 100 }) {
+// `animated` adds the scroll-in animation. The home page carousel turns it off because it
+// animates the whole carousel instead, and a card inside a moving track should not fade on its own.
+export default function BlogCard({ post, delay = 100, animated = true }) {
+  const aos = animated ? { 'data-aos': 'fade-up', 'data-aos-delay': delay } : {};
+
   return (
-    <article className="blog-card h-100" data-aos="fade-up" data-aos-delay={delay}>
+    <article className="blog-card h-100" {...aos}>
       <div className="blog-meta">
         <time dateTime={post.date}>{formatDate(post.date)}</time>
       </div>

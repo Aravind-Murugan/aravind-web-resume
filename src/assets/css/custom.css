@@ -172,6 +172,127 @@ html {
   font-size: 14px;
 }
 
+/* Home page carousel. BlogCarousel.jsx sets --per-view (1, 2 or 3 cards) and moves the track. */
+.blog .blog-viewport {
+  margin: 0 -12px; /* lets the first and last card line up with the container edges */
+  padding: 12px 0 24px; /* room for the hover lift and the card shadow, which overflow:hidden would cut */
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+/* The glass boxes' usual shadow is wider than the room the viewport leaves, so it would show a hard edge.
+   Inside the carousel they get a tighter shadow of the same colour. */
+html[data-bs-theme='light'] .blog .blog-carousel {
+  --glass-shadow: 0 4px 12px rgba(31, 45, 90, 0.14), 0 0 0 1px rgba(15, 35, 70, 0.05);
+  --glass-shadow-hover: 0 6px 14px rgba(31, 45, 90, 0.2), 0 0 0 1px rgba(15, 35, 70, 0.06);
+}
+
+html[data-bs-theme='dark'] .blog .blog-carousel {
+  --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.2);
+  --glass-shadow-hover: 0 6px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.blog .blog-track {
+  display: flex;
+}
+
+.blog .blog-slide {
+  flex: 0 0 calc(100% / var(--per-view, 1));
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.blog .carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.blog .carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--accent-color);
+  background: var(--glass-bg, var(--surface-color));
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 55%);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.blog .carousel-btn:hover {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.blog .carousel-toggle {
+  width: 34px;
+  height: 34px;
+  margin-left: 4px;
+  font-size: 15px;
+}
+
+/* Each dot is a 24px button (an easy target) that draws a small dot, or a pill when it is the current one. */
+.blog .carousel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  max-width: 320px;
+}
+
+.blog .carousel-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.blog .carousel-dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--default-color), transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: 0.3s;
+}
+
+.blog .carousel-dot:hover::before {
+  background: color-mix(in srgb, var(--accent-color), transparent 35%);
+}
+
+.blog .carousel-dot.active::before {
+  width: 24px;
+  background: var(--accent-color);
+}
+
+.blog .carousel-btn:focus-visible,
+.blog .carousel-dot:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog .carousel-btn,
+  .blog .carousel-dot::before {
+    transition: none;
+  }
+}
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;

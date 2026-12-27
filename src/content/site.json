@@ -8,16 +8,32 @@
   ],
   "heroImage": "img/hero-bg.svg",
   "heroPortrait": "img/hero-portrait.webp",
-  "profileImage": "img/profile-placeholder.svg",
+  "profileImage": "img/profile-63d11cd3.png",
   "location": "Bengaluru, Karnataka",
   "email": "aravind.m.mail@gmail.com",
   "phone": "7676490600",
   "showPhone": true,
   "social": [
-    { "label": "GitHub", "icon": "bi-github", "url": "https://github.com/Aravind-Murugan" },
-    { "label": "LinkedIn", "icon": "bi-linkedin", "url": "https://www.linkedin.com/in/aravind-m-linked-in/" },
-    { "label": "Microsoft Learn", "icon": "bi-microsoft", "url": "https://learn.microsoft.com/en-us/users/aravind-m/" },
-    { "label": "Email", "icon": "bi-envelope", "url": "mailto:aravind.m.mail@gmail.com" }
+    {
+      "label": "GitHub",
+      "icon": "bi-github",
+      "url": "https://github.com/Aravind-Murugan"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "bi-linkedin",
+      "url": "https://www.linkedin.com/in/aravind-m-linked-in/"
+    },
+    {
+      "label": "Microsoft Learn",
+      "icon": "bi-microsoft",
+      "url": "https://learn.microsoft.com/en-us/users/aravind-m/"
+    },
+    {
+      "label": "Email",
+      "icon": "bi-envelope",
+      "url": "mailto:aravind.m.mail@gmail.com"
+    }
   ],
   "about": {
     "title": "About",
@@ -30,10 +46,30 @@
     "body": "My career started in managed services at CloudThat Technologies, where I monitored and troubleshot AWS and Azure infrastructure for 5+ enterprise clients and resolved incidents, service requests and change requests end to end. At Informatica I moved into production operations for the HMDM and P360 products, where I now use Ansible, Jenkins and Bash for maintenance, patching and vulnerability remediation."
   },
   "stats": [
-    { "icon": "bi-people", "value": 5, "suffix": "+", "label": "Enterprise Clients Supported" },
-    { "icon": "bi-hdd-network", "value": 2, "suffix": "+", "label": "Years Managing Production Operations" },
-    { "icon": "bi-cloud", "value": 2, "suffix": "", "label": "Cloud Platforms: AWS and Azure" },
-    { "icon": "bi-box-seam", "value": 2, "suffix": "", "label": "Products Supported: HMDM & P360" }
+    {
+      "icon": "bi-people",
+      "value": 5,
+      "suffix": "+",
+      "label": "Enterprise Clients Supported"
+    },
+    {
+      "icon": "bi-hdd-network",
+      "value": 2,
+      "suffix": "+",
+      "label": "Years Managing Production Operations"
+    },
+    {
+      "icon": "bi-cloud",
+      "value": 2,
+      "suffix": "",
+      "label": "Cloud Platforms: AWS and Azure"
+    },
+    {
+      "icon": "bi-box-seam",
+      "value": 2,
+      "suffix": "",
+      "label": "Products Supported: HMDM & P360"
+    }
   ],
   "blog": {
     "title": "Blog",

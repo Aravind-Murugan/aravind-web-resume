@@ -3,10 +3,11 @@
   "typedItems": [
     "Software Engineer",
     "ProdOps Engineer",
-    "AWS & Azure Cloud Operations",
+    "AWS and Azure Cloud Operations",
     "Ansible Automation"
   ],
   "heroImage": "img/hero-bg.svg",
+  "heroPortrait": "img/hero-portrait.webp",
   "profileImage": "img/profile-placeholder.svg",
   "location": "Bengaluru, Karnataka",
   "email": "aravind.m.mail@gmail.com",
@@ -31,7 +32,7 @@
   "stats": [
     { "icon": "bi-people", "value": 5, "suffix": "+", "label": "Enterprise Clients Supported" },
     { "icon": "bi-hdd-network", "value": 2, "suffix": "+", "label": "Years Managing Production Operations" },
-    { "icon": "bi-cloud", "value": 2, "suffix": "", "label": "Cloud Platforms: AWS & Azure" },
+    { "icon": "bi-cloud", "value": 2, "suffix": "", "label": "Cloud Platforms: AWS and Azure" },
     { "icon": "bi-box-seam", "value": 2, "suffix": "", "label": "Products Supported: HMDM & P360" }
   ],
   "blog": {

@@ -34,6 +34,31 @@ by the workflow. To pre-fill them locally, copy `.env.example` to `.env` (never 
 | `src/content/blog/*.md` | Blog posts: YAML front matter (`title`, `date`, `tags`, `summary`, `repo`, `draft`) then Markdown |
 | `src/assets/css/main.css` | The template's stylesheet, **kept exactly as shipped** |
 | `src/assets/css/custom.css` | All additions to the styling |
+| `src/assets/css/theme.css` | The dark palette (it overrides the template's colour variables when `data-bs-theme="dark"`) |
+| `src/assets/css/theme-toggle.css` | The animated sun/moon switch and where it is pinned |
+| `src/assets/css/glass.css` | The frosted-glass content boxes and the soft coloured backdrop behind them (both themes) |
+
+### Light and dark theme
+
+The switch is pinned to the top-right corner of the window on every page including `/admin` (beside the menu button on
+narrow screens). Until a visitor uses it, the site follows their operating system's light/dark setting; after that their
+choice is remembered in their own browser (`localStorage` key `resume-theme`, nothing is sent anywhere). With "reduce
+motion" turned on in the operating system, the theme changes instantly instead of animating.
+
+### Glass boxes
+
+The content boxes (stats, skill groups, services, blog cards, contact details and form, blog posts, the page-title bar, the
+footer, and the admin cards, save bar and dialog) are frosted glass: a translucent fill, a hairline border and a blur of
+whatever is behind them. Glass only shows up over something colourful, so `glass.css` also paints two soft colour washes
+behind the page (one per theme, cross-fading when the theme changes) and makes the sections transparent so the washes show
+through. The look is driven by the `--glass-*` variables at the top of the file, so you can tune the blur, opacity, radius
+and colours there. Browsers without `backdrop-filter`, and visitors who turn on "reduce transparency" in their operating
+system, get solid boxes instead.
+
+The theme is the `data-bs-theme` attribute on `<html>`. `public/theme-init.js` sets it before the first paint so dark-mode
+visitors never see a white flash. It is a separate file, not an inline script, because the production
+Content-Security-Policy only allows scripts from this site. `src/lib/theme.js` keeps it in sync afterwards. To change the
+dark colours, edit the variables at the top of `theme.css`.
 
 Posts with `draft: true` are left out of the build, so they never reach the public JavaScript. Markdown is rendered
 with `react-markdown` and `remark-gfm`; raw HTML in a post is ignored.
@@ -125,6 +150,10 @@ meantime, GitHub refuses the write and the page asks you to reload instead of ov
   and set `profileImage` in `site.json`.
 - **Hero background.** `public/img/hero-bg.svg` is a generated image (the template's stock photo of a stranger was not
   reused). Replace it with your own if you like and update `heroImage`.
+- **Hero portrait.** `public/img/hero-portrait.webp` is a cut-out photo (transparent background) shown at the
+  middle-right of the hero, and below the text on screens under 992px. Replace the file or change `heroPortrait` in
+  `site.json` (or in `/admin`). Leave `heroPortrait` empty to hide it. A tall photo with a transparent background works
+  best; its styling is under "Hero portrait" in `custom.css`.
 - **Favicon.** `public/favicon.svg`.
 - **Phone number.** It is published in the About, Resume and Contact sections. Set `"showPhone": false` in `site.json`
   (or switch it off in `/admin`) to hide it everywhere.

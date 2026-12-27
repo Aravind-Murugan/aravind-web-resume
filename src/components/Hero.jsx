@@ -57,6 +57,18 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {site.heroPortrait ? (
+        <div className="hero-portrait" data-aos="fade-left" data-aos-delay="200">
+          <img
+            src={assetUrl(site.heroPortrait)}
+            alt={`Portrait of ${site.name}`}
+            width="747"
+            height="1273"
+            decoding="async"
+          />
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -348,6 +348,82 @@ html {
 }
 
 /*--------------------------------------------------------------
+# Hero portrait
+--------------------------------------------------------------*/
+/* Cut-out photo at the middle-right of the hero, above the background image and its wash. */
+.hero .hero-portrait {
+  position: absolute;
+  /* The middle value is the gap to the right edge. It grows with the screen width (about 40px at 1000px wide,
+     170px at 1440px, 240px from 1670px) so the photo moves left on big screens without touching the headline
+     on narrow ones. Raise the 30vw or lower the 260px to move it further left. */
+  inset: 0 clamp(24px, calc(30vw - 260px), 240px) 0 auto;
+  z-index: 3;
+  width: fit-content;
+  height: fit-content;
+  margin-block: auto; /* centres it vertically without a transform, which AOS needs for the fade-in */
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero .hero-portrait img {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 42vw;
+  max-height: 78vh;
+  object-fit: contain;
+  /* The photo is cropped at the boots and at the coat tail: fade those two edges out. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 80%, transparent 97%), linear-gradient(to right, transparent 0, #000 6%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 80%, transparent 97%), linear-gradient(to right, transparent 0, #000 6%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  /* Trim the last 3px so the cropped boot tip cannot show through at the bottom edge. */
+  clip-path: inset(0 0 3px 0);
+}
+
+/* The shadow is on the wrapper so it follows the faded shape. The html[data-bs-theme] prefix
+   keeps it ahead of the dark theme's `.hero img` brightness rule. */
+html[data-bs-theme] .hero .hero-portrait {
+  filter: drop-shadow(0 16px 24px rgb(15 23 42 / 0.28));
+}
+
+/* In dark mode theme.css dims every hero image to 50%, which includes the portrait. The portrait gets its own
+   value, 20% brighter than that (0.5 x 1.2 = 0.6). Use 1 to show the photo exactly as it is. */
+html[data-bs-theme="dark"] .hero .hero-portrait img {
+  filter: brightness(0.8);
+}
+
+/* A little narrower below 1200px, so a tall window cannot push the coat tail onto the headline. */
+@media (max-width: 1199px) {
+  .hero .hero-portrait img {
+    max-width: 36vw;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .hero .hero-portrait {
+    position: static;
+    inset: auto;
+    margin: 0 auto;
+  }
+
+  .hero .hero-portrait img {
+    max-width: min(78vw, 340px);
+    max-height: 52vh;
+  }
+}
+
+/*--------------------------------------------------------------
 # Not found / generic inner pages
 --------------------------------------------------------------*/
 .not-found {

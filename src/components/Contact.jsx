@@ -48,7 +48,7 @@ export default function Contact() {
                 <i className="bi bi-telephone flex-shrink-0" />
                 <div>
                   <h3>Call</h3>
-                  <p>{site.phone}</p>
+                  <p><a href={`tel:+91${site.phone}`}>{site.phone}</a></p>
                 </div>
               </div>
             ) : null}
@@ -58,7 +58,7 @@ export default function Contact() {
                 <i className="bi bi-envelope flex-shrink-0" />
                 <div>
                   <h3>Email</h3>
-                  <p>{site.email}</p>
+                  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
                 </div>
               </div>
             ) : null}

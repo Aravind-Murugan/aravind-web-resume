@@ -9,8 +9,18 @@ import 'aos/dist/aos.css';
 import './assets/css/main.css';
 // All additions and overrides live here.
 import './assets/css/custom.css';
+// Dark theme and the light / dark switch. Imported last so its dark palette overrides the above.
+import './assets/css/theme.css';
+import './assets/css/theme-toggle.css';
+// Frosted-glass content boxes over a soft coloured backdrop (both themes).
+import './assets/css/glass.css';
 
 import App from './App.jsx';
+import { initTheme } from './lib/theme.js';
+
+// public/theme-init.js has already set the theme before first paint; this keeps it in sync
+// (follows the operating system until the visitor picks a theme, and across tabs).
+initTheme();
 
 // Vite's BASE_URL ends with "/" ("/" or "/repo-name/"); the router wants no trailing slash.
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';

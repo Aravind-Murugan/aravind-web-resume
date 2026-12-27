@@ -1,0 +1,104 @@
+/*--------------------------------------------------------------
+# Dark theme
+#
+# The template styles everything through the colour variables defined in main.css, so the dark
+# theme is mostly a second set of values for those variables. It applies while <html> has
+# data-bs-theme="dark" (see src/lib/theme.js). This file is imported after main.css, and main.css
+# itself is left exactly as shipped.
+#
+# The accent is lighter than in the light theme so links and buttons keep a readable contrast on
+# the dark background, and --contrast-color (the text drawn on top of the accent) is dark for the
+# same reason.
+--------------------------------------------------------------*/
+[data-bs-theme="dark"] {
+  --background-color: #0e1319;
+  --default-color: #cfd8e3;
+  --heading-color: #f2f6fa;
+  --accent-color: #4ea1f3;
+  --surface-color: #171e27;
+  --contrast-color: #0b1220;
+
+  --nav-color: #cfd8e3;
+  --nav-hover-color: #4ea1f3;
+  --nav-mobile-background-color: #171e27;
+  --nav-dropdown-background-color: #171e27;
+  --nav-dropdown-color: #cfd8e3;
+  --nav-dropdown-hover-color: #4ea1f3;
+
+  /* Bootstrap's own components (forms, tables, alerts, tabs) follow the same palette. */
+  --bs-body-bg: #0e1319;
+  --bs-body-bg-rgb: 14, 19, 25;
+  --bs-body-color: #cfd8e3;
+  --bs-body-color-rgb: 207, 216, 227;
+  --bs-emphasis-color: #f2f6fa;
+  --bs-emphasis-color-rgb: 242, 246, 250;
+  --bs-secondary-color: rgba(207, 216, 227, 0.7);
+  --bs-secondary-bg: #171e27;
+  --bs-tertiary-bg: #131a22;
+  --bs-border-color: #2a3441;
+  --bs-link-color: #4ea1f3;
+  --bs-link-hover-color: #7bbbf7;
+}
+
+/* Sections that use the template's "light background" band (the hero and the footer). */
+[data-bs-theme="dark"] .light-background {
+  --background-color: #131a22;
+  --surface-color: #1a222c;
+}
+
+/* The hero picture sits under a translucent overlay in the page colour. In the template that is
+   30% see-through, which on a dark page would leave a bright picture looking grey. Dim the
+   picture and let the overlay cover more of it, so any photo ends up properly dark. */
+[data-bs-theme="dark"] .hero img {
+  filter: brightness(0.5);
+}
+
+[data-bs-theme="dark"] .hero:before {
+  background: color-mix(in srgb, var(--background-color), transparent 10%);
+}
+
+/* The profile picture is a bright placeholder (and a real photo is often shot in daylight):
+   soften it a little so it does not glare against the dark page. */
+[data-bs-theme="dark"] .about img.img-fluid {
+  filter: brightness(0.82);
+}
+
+/* Rendered Markdown (blog posts and the admin preview). */
+[data-bs-theme="dark"] .markdown-body code {
+  color: #ff9db9;
+}
+
+[data-bs-theme="dark"] .markdown-body pre {
+  background: #090d12;
+  border: 1px solid #222c38;
+}
+
+[data-bs-theme="dark"] .markdown-body pre code {
+  color: inherit;
+}
+
+/* Card, save bar and dialog surfaces (and their shadows) come from glass.css. */
+[data-bs-theme="dark"] .admin-modal-backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/*--------------------------------------------------------------
+# Colour fade while the theme changes
+#
+# theme.js adds .theme-switching to <html> for a fraction of a second after a switch, so colours
+# fade together with the toggle's animation. It is not there the rest of the time, which keeps
+# hover effects and the page's own animations exactly as the template defines them.
+--------------------------------------------------------------*/
+html.theme-switching,
+html.theme-switching :not(.theme-toggle, .theme-toggle *),
+html.theme-switching :not(.theme-toggle, .theme-toggle *)::before,
+html.theme-switching :not(.theme-toggle, .theme-toggle *)::after {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease,
+    box-shadow 0.5s ease,
+    outline-color 0.5s ease !important;
+}

@@ -9,7 +9,7 @@
       "color": "cyan"
     },
     {
-      "title": "AWS & Azure Cloud Operations",
+      "title": "AWS and Azure Cloud Operations",
       "description": "Configuration management, infrastructure provisioning and day-to-day operational tasks on AWS and Azure.",
       "icon": "bi-cloud",
       "color": "orange"

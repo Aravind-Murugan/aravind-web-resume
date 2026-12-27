@@ -9,6 +9,13 @@
       content="Personal web resume and blog of Aravind M, a Software Engineer in Bengaluru working on cloud and production operations with AWS, Azure, Ansible and Jenkins."
     />
 
+    <!-- Light / dark theme. theme-init.js sets the theme before the first paint (no white flash for
+         visitors on the dark theme). It is a separate file because the production CSP only allows
+         scripts from this site. -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <script src="%BASE_URL%theme-init.js"></script>
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 

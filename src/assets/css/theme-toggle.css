@@ -1,0 +1,287 @@
+/*--------------------------------------------------------------
+# Light / dark switch (src/components/ThemeToggle.jsx)
+#
+# Everything is driven by aria-checked: "false" is the day scene (sun, sky, clouds),
+# "true" is the night scene (moon, stars). Sizes all derive from --tt-h, the button height.
+--------------------------------------------------------------*/
+.theme-toggle {
+  --tt-h: 36px;
+  --tt-w: calc(var(--tt-h) * 7 / 3);
+  --tt-edge: 1px; /* outer ring */
+  --tt-gap: calc(var(--tt-h) * 0.07); /* space between the ring and the sky */
+  --tt-pad: calc(var(--tt-h) * 0.1); /* space between the sky edge and the sun / moon */
+  /* Diameter of the sun / moon: the sky height minus its padding. */
+  --tt-d: calc(var(--tt-h) - 2 * var(--tt-edge) - 2 * var(--tt-gap) - 2 * var(--tt-pad));
+  /* Where the left / right edges of the sun / moon sit in each state. */
+  --tt-near: var(--tt-pad);
+  --tt-far: calc(100% - var(--tt-pad) - var(--tt-d));
+
+  /* Day */
+  --tt-ring: #c9d9e8;
+  --tt-sky: #3a76bd;
+  --tt-halo-rgb: 255 255 255;
+  --tt-halo-a: 1;
+  --tt-body: #ffbb18;
+  --tt-lead: cubic-bezier(0.3, 0, 0.15, 1);
+  --tt-trail: cubic-bezier(0.6, 0, 0.4, 1);
+
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--tt-w);
+  height: var(--tt-h);
+  margin: 0;
+  padding: var(--tt-gap);
+  border: var(--tt-edge) solid var(--tt-ring);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.7s ease;
+}
+
+.theme-toggle[aria-checked="true"] {
+  /* Night */
+  --tt-ring: #2d3a57;
+  --tt-sky: #0f1a30;
+  --tt-halo-rgb: 120 160 255;
+  --tt-halo-a: 0.7;
+  --tt-body: #e2e8f2;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent-color), white 55%);
+  outline-offset: 3px;
+}
+
+.tt-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--tt-sky);
+  transition: background-color 0.7s ease, filter 0.2s ease;
+}
+
+.theme-toggle:hover .tt-track {
+  filter: brightness(1.08);
+}
+
+/* The sun / moon and its glow slide together. The edge that leads moves first and the edge that
+   trails follows, so the circle stretches into an ellipse while it travels, then settles. */
+.tt-knob,
+.tt-halo {
+  position: absolute;
+  top: var(--tt-pad);
+  bottom: var(--tt-pad);
+  left: var(--tt-near);
+  right: var(--tt-far);
+  border-radius: 999px;
+  /* Day: heading left, so the left edge leads. */
+  transition:
+    left 0.75s var(--tt-lead),
+    right 0.75s var(--tt-trail),
+    background-color 0.5s ease 0.25s,
+    scale 0.15s ease;
+}
+
+.theme-toggle[aria-checked="true"] .tt-knob,
+.theme-toggle[aria-checked="true"] .tt-halo {
+  left: var(--tt-far);
+  right: var(--tt-near);
+  /* Night: heading right, so the right edge leads. */
+  transition:
+    left 0.75s var(--tt-trail),
+    right 0.75s var(--tt-lead),
+    background-color 0.5s ease 0.25s,
+    scale 0.15s ease;
+}
+
+.tt-halo {
+  box-shadow:
+    0 0 0 calc(var(--tt-d) * 0.28) rgb(var(--tt-halo-rgb) / calc(0.13 * var(--tt-halo-a))),
+    0 0 0 calc(var(--tt-d) * 0.56) rgb(var(--tt-halo-rgb) / calc(0.11 * var(--tt-halo-a))),
+    0 0 0 calc(var(--tt-d) * 0.84) rgb(var(--tt-halo-rgb) / calc(0.09 * var(--tt-halo-a))),
+    0 0 0 calc(var(--tt-d) * 1.12) rgb(var(--tt-halo-rgb) / calc(0.07 * var(--tt-halo-a)));
+}
+
+.tt-knob {
+  background: var(--tt-body);
+}
+
+.theme-toggle:active .tt-knob {
+  scale: 0.94;
+}
+
+/* The round face keeps its shape while the body around it stretches. */
+.tt-face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--tt-d);
+  height: var(--tt-d);
+  margin: calc(var(--tt-d) / -2) 0 0 calc(var(--tt-d) / -2);
+  border-radius: 50%;
+  /* Thin highlight along the upper-left rim. */
+  box-shadow: inset 1px 1.5px 0 0 rgb(255 255 255 / 0.85);
+}
+
+.tt-crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(98 116 148 / 0.55);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.25);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle[aria-checked="true"] .tt-crater {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease 0.4s,
+    transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.4s;
+}
+
+/*--- Scene: clouds and stars ---*/
+.tt-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tt-clouds {
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.7, 1);
+}
+
+.theme-toggle[aria-checked="true"] .tt-clouds {
+  transform: translateY(32px);
+}
+
+.theme-toggle[aria-checked="false"] .tt-clouds {
+  /* Coming back: the clouds rise once the sun is on its way. */
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) 0.2s;
+}
+
+.tt-cloud {
+  fill: #ffffff;
+}
+
+.tt-cloud-shadow {
+  fill: #a9cdf2;
+  opacity: 0.55;
+  transform: translate(-1.8px, -1.6px);
+}
+
+.tt-scene .tt-lines {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.4);
+  stroke-width: 0.45;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.theme-toggle[aria-checked="true"] .tt-lines {
+  opacity: 1;
+  transition: opacity 0.6s ease 0.55s;
+}
+
+.tt-pop {
+  fill: #ffffff;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(5px) scale(0.2);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle[aria-checked="true"] .tt-pop {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease calc(0.3s + var(--i) * 60ms),
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(0.3s + var(--i) * 60ms);
+}
+
+.theme-toggle[aria-checked="true"] .tt-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tt-twinkle 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--t) * -0.9s);
+}
+
+@keyframes tt-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(0.65);
+  }
+}
+
+/* Placement: always pinned to the top-right corner of the screen, whatever the page or scroll
+   position. Below 1200px the menu button takes the very corner, so the switch sits just left of it. */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 24px;
+  z-index: 9999;
+}
+
+@media (max-width: 1199px) {
+  .theme-toggle {
+    top: 17px;
+    right: 65px;
+  }
+}
+
+/* Keep the page title row (blog pages) clear of the pinned switch. */
+/* From 1200px the sidebar shifts <main> 160px to the right (up to 1600px), so the fixed-width
+   container only leaves a gap on the right once the window is wider than 1480px. Add just
+   what is still needed to clear the switch; from 1601px the gap alone is enough. */
+@media (min-width: 1200px) and (max-width: 1600px) {
+  .page-title .container {
+    padding-right: max(calc(var(--bs-gutter-x, 1.5rem) * 0.5), calc(132px - max(0px, (100vw - 1480px) / 2)));
+  }
+}
+
+@media (max-width: 1199px) {
+  .page-title .container {
+    padding-right: 150px;
+  }
+}
+
+@media (max-width: 991px) {
+  /* The title and breadcrumbs stack here, so drop them below the switch instead of squeezing. */
+  .page-title {
+    padding-top: 64px;
+  }
+
+  .page-title .container {
+    padding-right: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle * {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}

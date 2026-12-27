@@ -22,6 +22,9 @@ const siteSchema = {
     heroImage: str('Hero background image', {
       help: 'A file inside public/ (for example img/hero-bg.svg) or an https:// URL.',
     }),
+    heroPortrait: str('Hero portrait', {
+      help: 'A cut-out photo with a transparent background, shown at the right of the hero. A file inside public/ (for example img/hero-portrait.webp) or an https:// URL. Leave empty to hide it.',
+    }),
     profileImage: str('Profile image', {
       help: 'A file inside public/ or an https:// URL. The default is a placeholder: replace it with your own photo.',
     }),

@@ -1,0 +1,29 @@
+{
+  "title": "Skills",
+  "intro": "Tools and platforms from my resume, grouped by area.",
+  "groups": [
+    {
+      "name": "Cloud & Networking",
+      "items": ["AWS", "Azure"]
+    },
+    {
+      "name": "Automation & Operations",
+      "items": [
+        "Ansible",
+        "Bash Shell Scripting",
+        "Terraform",
+        "Jenkins",
+        "Git",
+        "Production Operations (ProdOps)",
+        "Cloud Monitoring & Troubleshooting"
+      ]
+    },
+    {
+      "name": "Service Management & Other",
+      "items": [
+        "Incident, Service Request & Change Request Management (ITIL)",
+        "Technical Documentation"
+      ]
+    }
+  ]
+}

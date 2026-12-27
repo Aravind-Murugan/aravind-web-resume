@@ -1,0 +1,156 @@
+# Aravind M: personal web resume
+
+A single-page resume site built with **React (JavaScript), Vite and react-router-dom**, ported from the
+BootstrapMade *MyResume* template and published to **GitHub Pages** with GitHub Actions.
+
+- Sections: hero (typed headline), about, stats, resume timeline, skills, services, blog, contact.
+- Blog: Markdown posts with tag filters (`/blog`, `/blog/<slug>`).
+- Content lives in data files, not in components: edit `src/content/*.json` and `src/content/blog/*.md`.
+- `/admin`: an in-browser editor that commits content changes to GitHub (see [Using /admin](#using-admin)).
+
+## 1. Run it locally
+
+You need Node.js 20.19 or newer (22.12+ or 24 recommended).
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build into dist/
+npm run preview   # serve the production build locally
+npm run lint
+```
+
+When developing, `/admin` lets you type the owner, repository and branch yourself. In the deployed site they are fixed
+by the workflow. To pre-fill them locally, copy `.env.example` to `.env` (never put a token in it).
+
+## 2. Where the content lives
+
+| File | What it controls |
+| --- | --- |
+| `src/content/site.json` | Name, typed headline, images, contact details, social links, About text, stats, section titles, footer |
+| `src/content/resume.json` | Summary, education, professional experience |
+| `src/content/skills.json` | Skill groups (shown as chips, no percentages) |
+| `src/content/services.json` | The six service cards |
+| `src/content/blog/*.md` | Blog posts: YAML front matter (`title`, `date`, `tags`, `summary`, `repo`, `draft`) then Markdown |
+| `src/assets/css/main.css` | The template's stylesheet, **kept exactly as shipped** |
+| `src/assets/css/custom.css` | All additions to the styling |
+
+Posts with `draft: true` are left out of the build, so they never reach the public JavaScript. Markdown is rendered
+with `react-markdown` and `remark-gfm`; raw HTML in a post is ignored.
+
+## 3. Create the repository and publish
+
+### Pick the repository name
+
+- **`Aravind-Murugan.github.io`** gives you a site at `https://aravind-murugan.github.io/`.
+- **Any other name**, for example `aravind-web-resume`, gives `https://aravind-murugan.github.io/aravind-web-resume/`.
+
+The workflow works out the right base path from the name, so you do not have to change any configuration.
+GitHub Pages on a free account needs a **public** repository.
+
+### Push the code
+
+Create an empty repository on GitHub (no README, no licence), then from this folder:
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/Aravind-Murugan/<repository-name>.git
+git push -u origin main
+```
+
+If you use the GitHub CLI, first sign in to github.com (`gh auth status` must list `github.com`):
+
+```bash
+gh auth login -h github.com
+gh repo create Aravind-Murugan/<repository-name> --public --source . --remote origin --push
+```
+
+### Switch Pages to GitHub Actions
+
+This is a one-time setting, and **the site will not deploy without it**:
+
+1. Open the repository on GitHub, then **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Open the **Actions** tab. The *Deploy to GitHub Pages* workflow runs on every push to `main`
+   (and can be started by hand with *Run workflow*). When it is green, the site is live.
+
+The workflow (`.github/workflows/deploy.yml`) installs with `npm ci`, builds, copies `index.html` to `404.html`
+(so addresses like `/blog/<slug>` open directly), and deploys. It needs only `contents: read`, `pages: write` and
+`id-token: write`.
+
+## 4. Using /admin
+
+Open `https://<your-site>/admin` (or `http://localhost:5173/admin` while developing).
+
+### Create a token
+
+1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Set a short expiry, for example 30 days.
+3. **Repository access → Only select repositories →** pick this site's repository.
+4. **Repository permissions:** set **Contents** to *Read and write*. Optionally set **Actions** to *Read-only* so the
+   page can show the deploy status.
+5. Generate the token and paste it into the admin page. GitHub shows it only once.
+
+### What you can do
+
+- Tabs for **Profile & Site**, **Resume**, **Skills**, **Services** and **Blog**.
+- Forms with add / remove / reorder for every list. Fields the form does not know about are kept as they are.
+- Blog: new posts, edit, delete, a draft switch, and a side-by-side Markdown preview.
+- **Save & deploy** shows the files that will change, commits them to `src/content/**` on the branch with the GitHub
+  Contents API, then follows the deploy run until it finishes.
+
+The page always loads the current files **from GitHub**, not from the version bundled into the site, so you edit
+what is really in the repository. Each write includes the file's `sha`; if the file changed on GitHub in the
+meantime, GitHub refuses the write and the page asks you to reload instead of overwriting the other change.
+
+### Things to know
+
+- **The token is stored in your browser.** By default it is in `sessionStorage` (this tab only). If you tick
+  *Remember me*, it goes to `localStorage` and stays until you sign out. Any script that runs on the site could read it,
+  so keep the token narrow (one repository, Contents only, short expiry) and revoke it if a device is lost.
+- The token is sent **only to `api.github.com`**. The production build carries a Content-Security-Policy that blocks
+  connections to anywhere else, and the site loads no third-party scripts.
+- The admin page is public (anyone can open it) but does nothing without a valid token. It is marked `noindex`.
+- Saving several files makes **several commits**, and each push starts a deploy. The workflow queues them, so the last
+  one wins.
+- Files over 1 MB cannot be read through the Contents API, so they cannot be edited here.
+- Drafts are hidden from the website, but their Markdown is still in the repository, which is public.
+- To change the layout or components you still edit the code and push, as usual.
+
+## 5. Things to personalise before you share the link
+
+- **Profile photo.** `public/img/profile-placeholder.svg` is a generic placeholder. Add your own photo to `public/img/`
+  and set `profileImage` in `site.json`.
+- **Hero background.** `public/img/hero-bg.svg` is a generated image (the template's stock photo of a stranger was not
+  reused). Replace it with your own if you like and update `heroImage`.
+- **Favicon.** `public/favicon.svg`.
+- **Phone number.** It is published in the About, Resume and Contact sections. Set `"showPhone": false` in `site.json`
+  (or switch it off in `/admin`) to hide it everywhere.
+- **Stats.** The four numbers come from the resume text. Check each is something you are happy to state.
+- **Blog post.** The first post describes a real repository, but its Docker and App Runner steps are marked
+  "inferred, please review" because the repository has no Dockerfile. Check them, run them if you can, then edit or remove
+  the marked parts.
+- **Page title and description for search engines.** `index.html` holds static fallbacks; the home page sets its own
+  title at runtime.
+- **Custom domain.** Add it under Settings → Pages. If you use one, the base path becomes `/`, which the workflow does
+  not detect on its own: set `VITE_BASE` to `/` in the workflow step.
+- **Footer credits.** Keep the *BootstrapMade* and *Inbox Forms* links: the template's licence requires them unless you
+  buy the Pro version.
+
+## 6. Limitations
+
+- **Contact form.** GitHub Pages is static, so the form opens the visitor's email app with the message filled in (a
+  `mailto:` link). It cannot send mail by itself. A form service such as Inbox Forms can replace it later.
+- **Deep links return HTTP 404 status.** The `404.html` trick makes `/blog/<slug>` work in a browser, but GitHub Pages
+  still answers with a 404 status code, which search engines may treat as an error page.
+- **`public/robots.txt`** is only honoured at the root of a domain, so it has no effect on a project site such as
+  `/aravind-web-resume/`. The admin page's `noindex` meta tag still applies.
+- **Google Fonts** are loaded from Google, as in the original template.
+
+## Credits
+
+Design: [MyResume](https://bootstrapmade.com/free-html-bootstrap-template-my-resume/) by
+[BootstrapMade](https://bootstrapmade.com/) (see their [licence](https://bootstrapmade.com/license/)), with
+[Inbox Forms](https://inboxforms.com). Built with React, Vite, react-router, Bootstrap, Bootstrap Icons, AOS and Typed.js.

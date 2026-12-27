@@ -1,0 +1,37 @@
+{
+  "name": "aravind-web-resume",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal web resume and blog for Aravind M, built with React and Vite and published on GitHub Pages.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "aos": "2.3.4",
+    "bootstrap": "5.3.9",
+    "bootstrap-icons": "1.13.2",
+    "js-yaml": "5.6.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "react-router-dom": "7.18.8",
+    "remark-gfm": "4.0.1",
+    "typed.js": "3.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.1",
+    "vite": "8.4.6"
+  }
+}

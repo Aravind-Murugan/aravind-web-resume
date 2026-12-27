@@ -1,0 +1,42 @@
+{
+  "title": "Services",
+  "intro": "The kinds of work I do, taken from my experience so far.",
+  "items": [
+    {
+      "title": "Production Operations",
+      "description": "Managing production and non-production cloud environments, monitoring system health and resolving incidents quickly to keep services highly available.",
+      "icon": "bi-activity",
+      "color": "cyan"
+    },
+    {
+      "title": "AWS & Azure Cloud Operations",
+      "description": "Configuration management, infrastructure provisioning and day-to-day operational tasks on AWS and Azure.",
+      "icon": "bi-cloud",
+      "color": "orange"
+    },
+    {
+      "title": "Automation with Ansible & Bash",
+      "description": "Automating routine operational workflows and configuration tasks to cut manual effort and keep deployments consistent.",
+      "icon": "bi-terminal",
+      "color": "teal"
+    },
+    {
+      "title": "Maintenance & Patching",
+      "description": "Routine system maintenance and patching with Jenkins, and remediation of security vulnerabilities using Ansible and Bash.",
+      "icon": "bi-tools",
+      "color": "red"
+    },
+    {
+      "title": "Incident, Request & Change Management",
+      "description": "Resolving Incident, Service Request and Change Request workflows end to end, in line with ITIL practices and SLA commitments.",
+      "icon": "bi-diagram-3",
+      "color": "indigo"
+    },
+    {
+      "title": "Technical Documentation",
+      "description": "Writing clear technical documentation for audits, training and operational runbooks.",
+      "icon": "bi-file-earmark-text",
+      "color": "pink"
+    }
+  ]
+}

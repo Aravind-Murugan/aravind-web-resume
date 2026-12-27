@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1053" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hazy mountain ridges">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eff6"/>
+      <stop offset="0.55" stop-color="#fbfcfe"/>
+      <stop offset="1" stop-color="#eef3f8"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3d3e3"/>
+      <stop offset="1" stop-color="#dbe6f0"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb8d0"/>
+      <stop offset="1" stop-color="#c4d5e5"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7f9fbc"/>
+      <stop offset="1" stop-color="#a9c0d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1053" fill="url(#sky)"/>
+  <path d="M0 760 C140 720 260 690 400 700 C560 712 640 760 800 730 C960 700 1080 660 1240 690 C1400 720 1520 760 1680 730 C1780 712 1860 720 1920 740 L1920 1053 L0 1053 Z" fill="url(#far)" opacity="0.8"/>
+  <path d="M0 830 C120 790 220 740 360 748 C520 758 600 830 780 800 C940 772 1040 700 1220 720 C1400 740 1500 820 1680 790 C1790 772 1860 770 1920 790 L1920 1053 L0 1053 Z" fill="url(#mid)" opacity="0.85"/>
+  <path d="M0 920 C160 880 280 850 440 860 C600 870 700 930 880 910 C1060 890 1160 820 1340 840 C1520 860 1640 930 1780 910 C1850 900 1890 890 1920 892 L1920 1053 L0 1053 Z" fill="url(#near)" opacity="0.9"/>
+</svg>

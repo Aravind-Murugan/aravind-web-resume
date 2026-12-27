@@ -1,0 +1,73 @@
+{
+  "title": "Resume",
+  "intro": "Where I have studied and worked, most recent first.",
+  "summary": {
+    "title": "Summary",
+    "name": "Aravind M",
+    "text": "Software Engineer at Informatica (acquired by Salesforce), supporting Hosted R&D Operations for the HMDM and P360 products and automating operational work with Ansible, Jenkins and Bash. Earlier, supported AWS and Azure environments for 5+ enterprise clients at CloudThat Technologies."
+  },
+  "educationTitle": "Education",
+  "education": [
+    {
+      "degree": "Master of Computer Applications (MCA), Storage & Cloud Technology",
+      "period": "Jun 2019 – Jan 2021",
+      "institution": "Jain (Deemed-to-be University)",
+      "location": "Bengaluru, Karnataka",
+      "description": ""
+    },
+    {
+      "degree": "Bachelor of Computer Applications (BCA), Computer Science",
+      "period": "2015 – 2017",
+      "institution": "IZEE College of Management & Information Science",
+      "location": "Bengaluru, Karnataka",
+      "description": ""
+    }
+  ],
+  "experienceTitle": "Professional Experience",
+  "experience": [
+    {
+      "role": "Software Engineer AMTS",
+      "period": "Mar 2026 – Present",
+      "company": "Informatica (acquired by Salesforce)",
+      "location": "Bengaluru, Karnataka",
+      "bullets": [
+        "Supported Hosted R&D Operations for HMDM and P360 products, maintaining reliable production and non-production cloud environments.",
+        "Automated routine operational workflows and configuration tasks using Ansible to reduce manual intervention and improve deployment consistency.",
+        "Executed routine system maintenance and patching using Jenkins, and remediated security vulnerabilities through Ansible and Bash shell scripting.",
+        "Collaborated with engineering and operations teams to diagnose, track, and resolve infrastructure and service incidents."
+      ]
+    },
+    {
+      "role": "ProdOps Engineer — Hosted R&D Ops (HMDM, P360)",
+      "period": "Oct 2023 – Mar 2026",
+      "company": "Informatica",
+      "location": "Bengaluru, Karnataka",
+      "bullets": [
+        "Managed production operations across cloud environments for 2+ years, ensuring high availability and timely incident resolution.",
+        "Executed configuration management, infrastructure provisioning, and operational tasks leveraging AWS & Azure services.",
+        "Monitored system health, coordinated change deployments, and partnered with cross-functional R&D teams to troubleshoot production issues."
+      ]
+    },
+    {
+      "role": "Research Associate (Managed Services & Tech Consulting)",
+      "period": "Jan 2021 – Aug 2023",
+      "company": "CloudThat Technologies",
+      "location": "Bengaluru, Karnataka",
+      "bullets": [
+        "Monitored and troubleshot AWS and Azure cloud infrastructure for 5+ enterprise clients, including PIChain, MobiPay, Invensoft, Nexuba, Complinity, Ghanashakti, and Trackon.",
+        "Resolved client issues end-to-end across Incident, Service Request, and Change Request workflows to maintain SLA compliance.",
+        "Delivered internal technology consulting initiatives (Training Calendar, MOC, NASSCOM) and authored technical documentation for audits and training."
+      ]
+    },
+    {
+      "role": "Research Intern",
+      "period": "Jan 2021 – Jun 2021",
+      "company": "CloudThat Technologies",
+      "location": "Bengaluru, Karnataka",
+      "bullets": [
+        "Assisted the IT department with cloud research, technical documentation, and audit preparation across foundational AWS and Azure services.",
+        "Gained hands-on experience supporting managed services workflows and transitioned to a full-time Research Associate role."
+      ]
+    }
+  ]
+}

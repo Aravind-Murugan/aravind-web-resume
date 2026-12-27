@@ -163,8 +163,9 @@ meantime, GitHub refuses the write and the page asks you to reload instead of ov
   `heroPortrait` in `site.json`. Leave `heroPortrait` empty (or press *Remove image*) to hide it. A tall photo with a
   transparent background works best; its styling is under "Hero portrait" in `custom.css`.
 - **Favicon.** `public/favicon.svg`.
-- **Phone number.** It is published in the About, Resume and Contact sections. Set `"showPhone": false` in `site.json`
-  (or switch it off in `/admin`) to hide it everywhere.
+- **Phone number.** It is published in the About, Resume and Contact sections (a tap-to-call `tel:` link in About and
+  Contact; a 10-digit number gets the `+91` prefix, a number typed with `+` is used as typed). Set `"showPhone": false`
+  in `site.json` (or switch it off in `/admin`) to hide it everywhere.
 - **Stats.** The four numbers come from the resume text. Check each is something you are happy to state.
 - **Blog post.** The first post describes a real repository, but its Docker and App Runner steps are marked
   "inferred, please review" because the repository has no Dockerfile. Check them, run them if you can, then edit or remove

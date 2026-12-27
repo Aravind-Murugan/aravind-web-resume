@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { site } from '../lib/content.js';
+import { site, telHref } from '../lib/content.js';
 import SectionTitle from './SectionTitle.jsx';
 
 // Only addresses made of plain characters are accepted, so nothing can be smuggled into the mailto: URL.
@@ -48,7 +48,7 @@ export default function Contact() {
                 <i className="bi bi-telephone flex-shrink-0" />
                 <div>
                   <h3>Call</h3>
-                  <p><a href={`tel:+91${site.phone}`}>{site.phone}</a></p>
+                  <p>{telHref(site.phone) ? <a href={telHref(site.phone)}>{site.phone}</a> : site.phone}</p>
                 </div>
               </div>
             ) : null}

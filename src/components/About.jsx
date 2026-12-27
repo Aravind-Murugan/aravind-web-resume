@@ -1,4 +1,4 @@
-import { site, assetUrl } from '../lib/content.js';
+import { site, assetUrl, telHref } from '../lib/content.js';
 import SectionTitle from './SectionTitle.jsx';
 
 function Fact({ label, children }) {
@@ -11,13 +11,17 @@ function Fact({ label, children }) {
 
 export default function About() {
   const a = site.about;
+  const phoneLink = site.showPhone ? telHref(site.phone) : '';
   const facts = [
     { label: 'City', value: site.location },
     { label: 'Degree', value: a.degree },
     { label: 'Company', value: a.employer },
     { label: 'Role', value: a.role },
     { label: 'Email', value: site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : '' },
-    { label: 'Phone', value: site.showPhone ? site.phone : '' },
+    {
+      label: 'Phone',
+      value: site.showPhone && site.phone ? (phoneLink ? <a href={phoneLink}>{site.phone}</a> : site.phone) : '',
+    },
   ].filter((f) => f.value);
   const half = Math.ceil(facts.length / 2);
   const columns = [facts.slice(0, half), facts.slice(half)].filter((c) => c.length);

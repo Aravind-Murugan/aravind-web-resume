@@ -1,5 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import MermaidDiagram from './MermaidDiagram.jsx';
 
 const REMARK_PLUGINS = [remarkGfm];
 
@@ -12,6 +13,16 @@ const components = {
         {children}
       </a>
     );
+  },
+  // A fenced block tagged `mermaid` is drawn as a diagram; every other block stays as code.
+  pre({ node, children, ...props }) {
+    const code = node?.children?.[0];
+    const classes = code?.properties?.className;
+    if (code?.tagName === 'code' && Array.isArray(classes) && classes.includes('language-mermaid')) {
+      const source = (code.children || []).map((child) => child.value || '').join('');
+      return <MermaidDiagram chart={source} />;
+    }
+    return <pre {...props}>{children}</pre>;
   },
   table({ node, children, ...props }) {
     return (

@@ -11,6 +11,69 @@ BootstrapMade *MyResume* template and published to **GitHub Pages** with GitHub 
 - Content lives in data files, not in components: edit `src/content/*.json` and `src/content/blog/*.md`.
 - `/admin`: an in-browser editor that commits content changes to GitHub (see [Using /admin](#using-admin)).
 
+## Architecture
+
+The site, its content editor and its hosting all live in this one GitHub repository. There is no server of my own:
+GitHub stores the code, GitHub Actions builds it and GitHub Pages serves it.
+
+```mermaid
+flowchart TD
+    accTitle: How the site is hosted on GitHub
+    accDescr: The site owner pushes to the repository, or commits through the Contents API from the admin page. A push to main starts the GitHub Actions workflow. Its build job makes a Pages artifact, its deploy job publishes it to GitHub Pages, and GitHub Pages serves the site to visitors.
+    owner["Site owner"]
+    visitor["Visitor<br/>any web browser"]
+
+    subgraph github["GitHub"]
+        repo["Repository<br/>main branch: source and content"]
+
+        subgraph actions["GitHub Actions: deploy.yml"]
+            build["Build job<br/>ubuntu-latest, Node 24"]
+            deploy["Deploy job<br/>github-pages environment"]
+        end
+
+        pages["GitHub Pages<br/>static hosting"]
+    end
+
+    owner -- "git push, or /admin through the Contents API" --> repo
+    repo -- "push to main starts the workflow" --> build
+    build -- "Pages artifact" --> deploy
+    deploy --> pages
+    pages -- "serves the site" --> visitor
+```
+
+- **Every push to `main` deploys**, including the commits the `/admin` page makes, so editing content and shipping code
+  take the same path. The workflow can also be started by hand from the Actions tab (*Run workflow*).
+- **Builds and deploys are separate jobs.** The build job produces the site as an artifact; the deploy job, which runs in
+  the `github-pages` environment, publishes it.
+- **One deploy at a time.** If several pushes arrive together, a newer run waits for the running one instead of cancelling
+  it.
+- **Least privilege.** The workflow asks only for `contents: read`, `pages: write` and `id-token: write`.
+
+### Inside the deploy workflow
+
+```mermaid
+flowchart TD
+    accTitle: Steps of the Deploy to GitHub Pages workflow
+    accDescr: A push to main or a manual run starts the build job. It checks out the code, sets up Node.js, works out the site address, installs and builds, adds a 404 page and uploads the site. The deploy job then publishes the upload to GitHub Pages.
+    trigger["Trigger<br/>push to main, or a manual run"]
+
+    subgraph build["Build job on ubuntu-latest"]
+        checkout["Check out the repository<br/>actions/checkout@v7"]
+        node["Set up Node.js 24<br/>actions/setup-node@v7, npm cache"]
+        address["Work out the site address<br/>sets VITE_BASE and the VITE_GH values"]
+        install["Install and build<br/>npm ci, then npm run build"]
+        notfound["Add 404.html<br/>copy of index.html for deep links"]
+        upload["Upload the site<br/>upload-pages-artifact@v5, dist folder"]
+        checkout --> node --> address --> install --> notfound --> upload
+    end
+
+    deployjob["Deploy job, github-pages environment<br/>actions/deploy-pages@v5"]
+    live["Live site on GitHub Pages"]
+
+    trigger --> build
+    upload --> deployjob --> live
+```
+
 ## 1. Run it locally
 
 You need Node.js 20.19 or newer (22.12+ or 24 recommended).
@@ -65,6 +128,11 @@ dark colours, edit the variables at the top of `theme.css`.
 
 Posts with `draft: true` are left out of the build, so they never reach the public JavaScript. Markdown is rendered
 with `react-markdown` and `remark-gfm`; raw HTML in a post is ignored.
+
+A fenced block tagged `mermaid` in a post is drawn as a diagram (this README's diagrams work the same way on GitHub).
+The `mermaid` library is a separate chunk that the browser downloads only when a post that has such a block is opened,
+it draws in strict security mode, it follows the light/dark theme, and if it fails the post shows the diagram's source
+text instead. The post "How this resume site is built and hosted on GitHub" is an example.
 
 ## 3. Create the repository and publish
 

@@ -456,6 +456,18 @@ html[data-bs-theme='dark'] .blog .blog-carousel {
   height: auto;
 }
 
+/* A Mermaid diagram: centred, scales down to the column, scrolls sideways rather than overflowing. */
+.markdown-body .mermaid-diagram {
+  margin: 0 0 1.4em 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.markdown-body .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
 .markdown-body table {
   font-size: 15px;
 }

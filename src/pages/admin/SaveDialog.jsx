@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import DeployStatus from './DeployStatus.jsx';
 
-const KIND_LABEL = { create: 'new', update: 'edited', delete: 'delete' };
-const KIND_CLASS = { create: 'success', update: 'warning', delete: 'danger' };
+const KIND_LABEL = { create: 'new', update: 'edited', delete: 'delete', upload: 'image' };
+const KIND_CLASS = { create: 'success', update: 'warning', delete: 'danger', upload: 'info' };
 
 function StepIcon({ state }) {
   if (state === 'saving') return <span className="spinner-border spinner-border-sm" aria-label="saving" />;
@@ -88,7 +88,9 @@ export default function SaveDialog({
               </label>
               <input id="commit-message" className="form-control" value={message} onChange={(e) => onMessage(e.target.value)} />
               <div className="form-text">
-                Each file is committed to <code>{session.branch}</code>. Pushing starts the deploy workflow.
+                Each file is committed to <code>{session.branch}</code>
+                {steps.some((s) => s.kind === 'upload') ? ' (new images first, so the site never points at a missing picture)' : ''}. Pushing starts
+                the deploy workflow.
               </div>
             </div>
             <div className="d-flex gap-2 justify-content-end">

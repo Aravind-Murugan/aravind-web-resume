@@ -32,14 +32,18 @@ export function validateTarget({ owner, repo, branch }) {
   if (!BRANCH_PATTERN.test(branch || '')) throw new Error('The branch name is not valid.');
 }
 
-/** UTF-8 safe base64, because btoa/atob only handle Latin-1. */
-export function encodeBase64(text) {
-  const bytes = new TextEncoder().encode(text);
+/** Base64 of raw bytes (used for images). */
+export function encodeBytesBase64(bytes) {
   let binary = '';
   for (let i = 0; i < bytes.length; i += 0x8000) {
     binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   }
   return btoa(binary);
+}
+
+/** UTF-8 safe base64, because btoa/atob only handle Latin-1. */
+export function encodeBase64(text) {
+  return encodeBytesBase64(new TextEncoder().encode(text));
 }
 
 export function decodeBase64(base64) {
@@ -153,16 +157,43 @@ export async function listDir(ctx, dirPath) {
 }
 
 /**
- * Creates or updates a file. Pass the sha you loaded; GitHub refuses the write if the file
+ * The git sha of a file on the branch, or null when it does not exist. Unlike getFile this
+ * does not need the content, so it also works for files over 1 MB (such as photos).
+ */
+export async function getFileSha(ctx, filePath) {
+  try {
+    const data = await ghFetch(ctx, `${contentsPath(ctx, filePath)}?ref=${enc(ctx.branch)}`);
+    if (Array.isArray(data) || data?.type !== 'file') throw new GitHubError(`${filePath} is not a file.`, 0);
+    return data.sha;
+  } catch (err) {
+    if (err instanceof GitHubError && err.kind === 'notfound' && err.status === 404) {
+      await getRepo(ctx);
+      return null;
+    }
+    throw err;
+  }
+}
+
+async function putContent(ctx, filePath, base64, sha, message) {
+  const data = await ghFetch(ctx, contentsPath(ctx, filePath), {
+    method: 'PUT',
+    body: { message, content: base64, branch: ctx.branch, ...(sha ? { sha } : {}) },
+  });
+  return { sha: data.content.sha, commitSha: data.commit.sha };
+}
+
+/**
+ * Creates or updates a text file. Pass the sha you loaded; GitHub refuses the write if the file
  * has changed since then, which is how edits made elsewhere are never silently overwritten.
  * Returns { sha, commitSha } of the new file content and commit.
  */
-export async function putFile(ctx, filePath, text, sha, message) {
-  const data = await ghFetch(ctx, contentsPath(ctx, filePath), {
-    method: 'PUT',
-    body: { message, content: encodeBase64(text), branch: ctx.branch, ...(sha ? { sha } : {}) },
-  });
-  return { sha: data.content.sha, commitSha: data.commit.sha };
+export function putFile(ctx, filePath, text, sha, message) {
+  return putContent(ctx, filePath, encodeBase64(text), sha, message);
+}
+
+/** Same as putFile, for binary content such as an image (a Uint8Array). */
+export function putBinaryFile(ctx, filePath, bytes, sha, message) {
+  return putContent(ctx, filePath, encodeBytesBase64(bytes), sha, message);
 }
 
 export async function deleteFile(ctx, filePath, sha, message) {

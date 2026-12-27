@@ -1,9 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { site } from '../../lib/content.js';
 import { parsePost, serializePost } from '../../lib/frontmatter.js';
-import { GitHubError, clearSession, deleteFile, getFile, listDir, loadSession, putFile, saveSession } from '../../lib/github.js';
+import {
+  GitHubError,
+  clearSession,
+  deleteFile,
+  getFile,
+  getFileSha,
+  listDir,
+  loadSession,
+  putBinaryFile,
+  putFile,
+  saveSession,
+} from '../../lib/github.js';
 import { BLOG_DIR, FILES } from './schemas.js';
 import { blogPath, isChanged, validateEntries } from './blogModel.js';
+import { UploadContext } from './uploads.js';
 import FormEditor from './FormEditor.jsx';
 import BlogEditor from './BlogEditor.jsx';
 import Login from './Login.jsx';
@@ -77,8 +89,28 @@ function jsonProblems(key, data) {
   return out;
 }
 
-function buildPlan(doc) {
+// The picked images that the edited content files still point at and that are not on GitHub yet.
+function imagesToUpload(doc, uploads) {
+  const wanted = new Set();
+  const walk = (value) => {
+    if (typeof value === 'string') {
+      if (uploads[value] && !uploads[value].saved) wanted.add(value);
+    } else if (Array.isArray(value)) {
+      value.forEach(walk);
+    } else if (value && typeof value === 'object') {
+      Object.values(value).forEach(walk);
+    }
+  };
+  FILES.forEach((f) => walk(doc.files[f.key].data));
+  return [...wanted].map((value) => uploads[value]);
+}
+
+function buildPlan(doc, uploads) {
   const plan = [];
+  // Images go first, so the site never points at a picture that is not there yet.
+  for (const image of imagesToUpload(doc, uploads)) {
+    plan.push({ kind: 'upload', type: 'image', value: image.value, path: image.path, bytes: image.bytes, blobSha: image.blobSha, state: 'pending' });
+  }
   for (const f of FILES) {
     const s = doc.files[f.key];
     if (!same(s.data, s.original)) {
@@ -128,6 +160,12 @@ function Editor({ session, remembered, onSignOut }) {
   const [doc, setDoc] = useState(null);
   const [version, setVersion] = useState(0);
   const [tab, setTab] = useState(FILES[0].key);
+  // Images picked in the form, kept in memory until they are committed (see uploads.js).
+  const [uploads, setUploads] = useState({});
+  const uploadContext = useMemo(
+    () => ({ uploads, addUpload: (upload) => setUploads((prev) => ({ ...prev, [upload.value]: upload })) }),
+    [uploads],
+  );
 
   const [dialog, setDialog] = useState(null); // null | { stage, steps, error, conflict }
   const [message, setMessage] = useState(DEFAULT_MESSAGE);
@@ -158,6 +196,7 @@ function Editor({ session, remembered, onSignOut }) {
   const reload = useCallback(() => {
     setPhase('loading');
     setDialog(null);
+    setUploads({});
     setVersion((v) => v + 1);
   }, []);
 
@@ -192,12 +231,12 @@ function Editor({ session, remembered, onSignOut }) {
   }, [doc, dirty]);
 
   const openReview = () => {
-    const steps = buildPlan(doc).map(({ kind, path }) => ({ kind, path, state: 'pending' }));
+    const steps = buildPlan(doc, uploads).map(({ kind, path }) => ({ kind, path, state: 'pending' }));
     setDialog({ stage: 'confirm', steps, error: '', conflict: false });
   };
 
   const runSave = async () => {
-    const plan = buildPlan(doc);
+    const plan = buildPlan(doc, uploads);
     const base = message.trim() || DEFAULT_MESSAGE;
     let steps = plan.map(({ kind, path }) => ({ kind, path, state: 'pending' }));
     setDialog({ stage: 'saving', steps, error: '', conflict: false });
@@ -209,12 +248,20 @@ function Editor({ session, remembered, onSignOut }) {
       setDialog({ stage: 'saving', steps, error: '', conflict: false });
       const commitMessage = plan.length > 1 ? `${base} (${step.path})` : base;
       try {
-        const result =
-          step.kind === 'delete'
-            ? await deleteFile(session, step.path, step.sha, commitMessage)
-            : await putFile(session, step.path, step.text, step.sha || undefined, commitMessage);
-        commitSha = result.commitSha;
-        setDoc((prev) => applyStep(prev, step, result));
+        let result;
+        if (step.kind === 'upload') {
+          // Same name and same content already on GitHub (a picture saved before): nothing to commit.
+          const existing = await getFileSha(session, step.path);
+          result = existing === step.blobSha ? {} : await putBinaryFile(session, step.path, step.bytes, existing || undefined, commitMessage);
+          setUploads((prev) => (prev[step.value] ? { ...prev, [step.value]: { ...prev[step.value], saved: true } } : prev));
+        } else {
+          result =
+            step.kind === 'delete'
+              ? await deleteFile(session, step.path, step.sha, commitMessage)
+              : await putFile(session, step.path, step.text, step.sha || undefined, commitMessage);
+          setDoc((prev) => applyStep(prev, step, result));
+        }
+        if (result.commitSha) commitSha = result.commitSha;
         steps = steps.map((s, n) => (n === i ? { ...s, state: 'done' } : s));
       } catch (err) {
         steps = steps.map((s, n) => (n === i ? { ...s, state: 'failed' } : s));
@@ -341,12 +388,14 @@ function Editor({ session, remembered, onSignOut }) {
 
       <fieldset disabled={locked} className="admin-panel" id="admin-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {activeFile ? (
-          <FormEditor
-            key={`${activeFile.key}-${doc.version}`}
-            schema={activeFile.schema}
-            value={doc.files[activeFile.key].data}
-            onChange={(next) => setDoc((d) => ({ ...d, files: { ...d.files, [activeFile.key]: { ...d.files[activeFile.key], data: next } } }))}
-          />
+          <UploadContext.Provider value={uploadContext}>
+            <FormEditor
+              key={`${activeFile.key}-${doc.version}`}
+              schema={activeFile.schema}
+              value={doc.files[activeFile.key].data}
+              onChange={(next) => setDoc((d) => ({ ...d, files: { ...d.files, [activeFile.key]: { ...d.files[activeFile.key], data: next } } }))}
+            />
+          </UploadContext.Provider>
         ) : (
           <BlogEditor key={`blog-${doc.version}`} entries={doc.entries} onChange={(entries) => setDoc((d) => ({ ...d, entries }))} />
         )}

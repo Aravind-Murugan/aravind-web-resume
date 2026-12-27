@@ -122,9 +122,17 @@ Open `https://<your-site>/admin` (or `http://localhost:5173/admin` while develop
 
 - Tabs for **Profile & Site**, **Resume**, **Skills**, **Services** and **Blog**.
 - Forms with add / remove / reorder for every list. Fields the form does not know about are kept as they are.
+- **Image uploads.** *Hero background image*, *Hero portrait* and *Profile image* (Profile & Site tab) are file
+  uploads, not text boxes. Only images are accepted: PNG, JPG, WebP, GIF, AVIF or SVG, up to 5 MB. The type is judged
+  from the file's content, not its name, so a renamed document is refused; an SVG that contains a script, an event
+  handler or embedded HTML is refused too. The picked image is shown as a preview and kept in the page until you press
+  **Save & deploy**, which commits it to `public/img/<field>-<8 characters of its hash>.<ext>` (before `site.json`, so
+  the site never points at a missing file) and stores that path in `site.json`. A new picture always gets a new file
+  name, so browsers never show a stale copy; the previous image file stays in the repository and can be deleted there.
+  The portrait can be removed (it is then hidden); the background and the profile image can only be replaced.
 - Blog: new posts, edit, delete, a draft switch, and a side-by-side Markdown preview.
-- **Save & deploy** shows the files that will change, commits them to `src/content/**` on the branch with the GitHub
-  Contents API, then follows the deploy run until it finishes.
+- **Save & deploy** shows the files that will change, commits them to `src/content/**` (and the uploaded images to
+  `public/img/**`) on the branch with the GitHub Contents API, then follows the deploy run until it finishes.
 
 The page always loads the current files **from GitHub**, not from the version bundled into the site, so you edit
 what is really in the repository. Each write includes the file's `sha`; if the file changed on GitHub in the
@@ -146,14 +154,14 @@ meantime, GitHub refuses the write and the page asks you to reload instead of ov
 
 ## 5. Things to personalise before you share the link
 
-- **Profile photo.** `public/img/profile-placeholder.svg` is a generic placeholder. Add your own photo to `public/img/`
-  and set `profileImage` in `site.json`.
+- **Profile photo.** `public/img/profile-placeholder.svg` is a generic placeholder. Upload your own photo in `/admin`
+  (Profile & Site → Profile image), or add it to `public/img/` and set `profileImage` in `site.json`.
 - **Hero background.** `public/img/hero-bg.svg` is a generated image (the template's stock photo of a stranger was not
-  reused). Replace it with your own if you like and update `heroImage`.
+  reused). Upload your own in `/admin` if you like, or update `heroImage` in `site.json`.
 - **Hero portrait.** `public/img/hero-portrait.webp` is a cut-out photo (transparent background) shown at the
-  middle-right of the hero, and below the text on screens under 992px. Replace the file or change `heroPortrait` in
-  `site.json` (or in `/admin`). Leave `heroPortrait` empty to hide it. A tall photo with a transparent background works
-  best; its styling is under "Hero portrait" in `custom.css`.
+  middle-right of the hero, and below the text on screens under 992px. Upload a new one in `/admin` or change
+  `heroPortrait` in `site.json`. Leave `heroPortrait` empty (or press *Remove image*) to hide it. A tall photo with a
+  transparent background works best; its styling is under "Hero portrait" in `custom.css`.
 - **Favicon.** `public/favicon.svg`.
 - **Phone number.** It is published in the About, Resume and Contact sections. Set `"showPhone": false` in `site.json`
   (or switch it off in `/admin`) to hide it everywhere.

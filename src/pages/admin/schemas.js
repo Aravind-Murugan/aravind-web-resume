@@ -1,10 +1,15 @@
 // Describes the shape of each content file so the admin page can build a form for it.
 //
-// Node types: string | text | number | boolean | select | object | list
+// Node types: string | text | image | number | boolean | select | object | list
 // Fields that are not described here are left untouched when a file is saved.
+//
+// An `image` field is an upload (PNG, JPG, WebP, GIF, AVIF or SVG). The picked file is committed to
+// public/img/<name>-<hash>.<ext> when the form is saved, and the field holds that path (img/…).
+// `required: true` hides the "Remove image" button.
 
 const str = (label, extra = {}) => ({ type: 'string', label, ...extra });
 const text = (label, extra = {}) => ({ type: 'text', label, ...extra });
+const img = (label, extra = {}) => ({ type: 'image', label, ...extra });
 
 const ICON_HELP = 'A Bootstrap Icons class such as bi-github (see icons.getbootstrap.com).';
 
@@ -19,14 +24,19 @@ const siteSchema = {
       item: str('Item'),
       addLabel: 'Add item',
     },
-    heroImage: str('Hero background image', {
-      help: 'A file inside public/ (for example img/hero-bg.svg) or an https:// URL.',
+    heroImage: img('Hero background image', {
+      name: 'hero-background',
+      required: true,
+      help: 'The wide picture behind the headline at the top of the page.',
     }),
-    heroPortrait: str('Hero portrait', {
-      help: 'A cut-out photo with a transparent background, shown at the right of the hero. A file inside public/ (for example img/hero-portrait.webp) or an https:// URL. Leave empty to hide it.',
+    heroPortrait: img('Hero portrait', {
+      name: 'hero-portrait',
+      help: 'A cut-out photo with a transparent background (PNG, WebP or AVIF work best), shown at the right of the hero. Remove it to hide the portrait.',
     }),
-    profileImage: str('Profile image', {
-      help: 'A file inside public/ or an https:// URL. The default is a placeholder: replace it with your own photo.',
+    profileImage: img('Profile image', {
+      name: 'profile',
+      required: true,
+      help: 'The photo in the About section. The default is a placeholder: replace it with your own photo.',
     }),
     location: str('Location'),
     email: str('Email', { help: 'The contact form sends to this address.' }),
@@ -196,6 +206,7 @@ export function blank(node) {
   switch (node.type) {
     case 'string':
     case 'text':
+    case 'image':
       return '';
     case 'number':
       return 0;

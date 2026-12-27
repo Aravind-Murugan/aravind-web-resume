@@ -94,6 +94,65 @@ details.admin-card > summary {
   font-size: 16px;
 }
 
+/* Image upload field: a preview next to the file picker */
+.admin-image {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.admin-image-preview {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 120px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  border-radius: 8px;
+  /* A light checkerboard so transparent areas of a cut-out photo can be seen. */
+  background:
+    repeating-conic-gradient(color-mix(in srgb, var(--default-color), transparent 88%) 0% 25%, transparent 0% 50%) 50% / 16px
+    16px;
+}
+
+.admin-image-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.admin-image-empty {
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+}
+
+.admin-image-side {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.admin-image-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.admin-image-meta code {
+  overflow-wrap: anywhere;
+}
+
 /* List rows */
 .admin-row {
   margin-bottom: 10px;

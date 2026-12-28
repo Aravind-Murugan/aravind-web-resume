@@ -4,18 +4,23 @@
   "groups": [
     {
       "name": "Cloud & Networking",
-      "items": ["AWS", "Azure"]
+      "items": [
+        "AWS",
+        "Azure"
+      ]
     },
     {
       "name": "Automation & Operations",
       "items": [
         "Ansible",
-        "Bash Shell Scripting",
         "Terraform",
         "Jenkins",
         "Git",
         "Production Operations (ProdOps)",
-        "Cloud Monitoring & Troubleshooting"
+        "Cloud Monitoring & Troubleshooting",
+        "Bash Shell Scripting",
+        "Linux",
+        "Windows Server"
       ]
     },
     {

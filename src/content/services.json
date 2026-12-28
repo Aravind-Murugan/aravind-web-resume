@@ -22,7 +22,7 @@
     },
     {
       "title": "Maintenance & Patching",
-      "description": "Routine system maintenance and patching with Jenkins, and remediation of security vulnerabilities using Ansible and Bash.",
+      "description": "Routine system maintenance and patching with Jenkins, and remediation of security vulnerabilities using Ansible and shell scripting on Linux and windows Servers.",
       "icon": "bi-tools",
       "color": "red"
     },

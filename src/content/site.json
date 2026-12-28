@@ -4,7 +4,7 @@
     "Software Engineer",
     "ProdOps Engineer",
     "AWS and Azure Cloud Operations",
-    "Ansible Automation"
+    "DevOps Engineer"
   ],
   "heroImage": "img/hero-bg.svg",
   "heroPortrait": "img/hero-portrait-be777d31.png",
@@ -44,7 +44,7 @@
     "degree": "MCA, Storage & Cloud Technology",
     "employer": "Informatica (acquired by Salesforce)",
     "role": "Software Engineer AMTS",
-    "body": "My career started in managed services at CloudThat Technologies, where I monitored and troubleshot AWS and Azure infrastructure for 5+ enterprise clients and resolved incidents, service requests and change requests end to end. At Informatica I moved into production operations for the HMDM and P360 products, where I now use Ansible, Jenkins and Bash for maintenance, patching and vulnerability remediation."
+    "body": "Hi there,\n\nI started my career in managed services at CloudThat Technologies, where I monitored and troubleshot AWS and Azure infrastructure for 5+ enterprise clients and handled incidents, service requests, and change requests end-to-end. At Informatica (acquired by Salesforce), I moved into production operations for the HMDM and P360 products, where I automate routine tasks and handle regular maintenance, patching, and vulnerability remediation using Ansible, Jenkins, and shell scripting. We also leverage enterprise AI tools to write cleaner, corporate-standard code and accelerate development for complex logic and workflows."
   },
   "stats": [
     {

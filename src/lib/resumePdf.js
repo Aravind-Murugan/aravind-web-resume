@@ -14,6 +14,7 @@
  * MIN_SCALE, about 9.5 pt text); if it still does not fit, it runs on to a second page at normal size.
  */
 import { PDFDocument, PDFString, StandardFonts, rgb } from 'pdf-lib';
+import { mailHref, telHref } from './links.js';
 
 const PAGE = { width: 612, height: 792 }; // US Letter, in points
 const MIN_SCALE = 0.9;
@@ -39,11 +40,11 @@ const BLACK = rgb(0, 0, 0);
 const GREY = rgb(0.27, 0.27, 0.27);
 const BLUE = rgb(0.02, 0.39, 0.76);
 
-/** Only web and mail links go into the PDF, the same rule `safeUrl` applies on the page. */
+/** Only web, mail and phone links go into the PDF, the same rule `safeUrl` applies on the page. */
 function linkTarget(url) {
   try {
     const parsed = new URL(String(url || '').trim());
-    return ['http:', 'https:', 'mailto:'].includes(parsed.protocol) ? parsed.href : '';
+    return ['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol) ? parsed.href : '';
   } catch {
     return '';
   }
@@ -247,11 +248,9 @@ async function render({ site, resume, skills }, scale) {
   const findSocial = (host) => social.find((item) => hostOf(item.url) === host);
   const contact = [];
   if (site.location) contact.push({ text: clean(site.location) });
-  if (site.showPhone && site.phone) contact.push({ text: clean(site.phone) });
-  if (site.email) {
-    const email = clean(site.email);
-    contact.push({ text: email, link: /^[^\s@]+@[^\s@]+$/.test(email) ? linkTarget(`mailto:${email}`) : '' });
-  }
+  // The phone number is a tel: link and the email a mailto: link, so both can be tapped in a PDF viewer.
+  if (site.showPhone && site.phone) contact.push({ text: clean(site.phone), link: linkTarget(telHref(site.phone)) });
+  if (site.email) contact.push({ text: clean(site.email), link: linkTarget(mailHref(site.email)) });
   for (const host of ['linkedin.com', 'github.com']) {
     const item = findSocial(host);
     if (item) contact.push({ text: clean(displayUrl(item.url)), link: linkTarget(item.url) });
@@ -398,8 +397,7 @@ async function render({ site, resume, skills }, scale) {
     ...social.filter((item) => {
       const target = linkTarget(item.url);
       return (
-        target &&
-        !target.startsWith('mailto:') &&
+        target.startsWith('http') &&
         !shownInHeader.has(hostOf(item.url)) &&
         !(websiteLink.length && displayUrl(target) === displayUrl(websiteTarget)) // already listed above
       );

@@ -24,20 +24,8 @@ export function safeUrl(url) {
   return /^(https?:\/\/|mailto:)/i.test(value) ? value : '#';
 }
 
-/**
- * A `tel:` link target for a phone number typed in /admin. Spaces, dashes and
- * brackets are dropped. A number that already starts with "+" is kept as it is;
- * a bare 10-digit number gets the Indian country code (+91). Returns '' when
- * there are no digits, so the caller can fall back to plain text.
- */
-export function telHref(phone) {
-  const raw = String(phone || '').trim();
-  const digits = raw.replace(/\D/g, '');
-  if (!digits) return '';
-  if (raw.startsWith('+')) return `tel:+${digits}`;
-  if (digits.length === 10) return `tel:+91${digits}`;
-  return `tel:${digits}`;
-}
+// `tel:` and `mailto:` link targets live in links.js (shared with the resume PDF builder).
+export { telHref, mailHref } from './links.js';
 
 /** Bootstrap Icons class names only (for example "bi-github"). */
 export function safeIcon(name, fallback = 'bi-circle') {

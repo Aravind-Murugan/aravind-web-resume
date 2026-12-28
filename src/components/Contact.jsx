@@ -130,7 +130,7 @@ export default function Contact() {
                   {opened ? (
                     <div className="sent-message d-block" role="status">
                       Your email app should now open with the message ready to send. If nothing opened, write to{' '}
-                      {site.email} directly.
+                      <a href={`mailto:${site.email}`}>{site.email}</a> directly.
                     </div>
                   ) : null}
                   <button type="submit" disabled={!canSend}>

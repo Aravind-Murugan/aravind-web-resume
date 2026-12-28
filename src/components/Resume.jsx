@@ -1,11 +1,16 @@
 import { useState } from 'react';
-import { resume, site, skills } from '../lib/content.js';
+import { mailHref, resume, site, skills, telHref } from '../lib/content.js';
 import SectionTitle from './SectionTitle.jsx';
 
 const joinParts = (...parts) => parts.filter(Boolean).join(', ');
 
 export default function Resume() {
-  const contactLines = [site.location, site.showPhone ? site.phone : '', site.email].filter(Boolean);
+  // Location, phone (only when "show phone" is on) and email. The phone is a tel: link and the email a mailto: link.
+  const contactLines = [
+    { key: 'location', text: site.location },
+    { key: 'phone', text: site.showPhone ? site.phone : '', href: site.showPhone ? telHref(site.phone) : '' },
+    { key: 'email', text: site.email, href: mailHref(site.email) },
+  ].filter((line) => line.text);
   const [pdfStatus, setPdfStatus] = useState('idle'); // 'idle' | 'busy' | 'error'
 
   // The PDF is built here in the browser from the same content as this page. The builder (and pdf-lib) is
@@ -56,7 +61,7 @@ export default function Resume() {
               </p>
               <ul>
                 {contactLines.map((line) => (
-                  <li key={line}>{line}</li>
+                  <li key={line.key}>{line.href ? <a href={line.href}>{line.text}</a> : line.text}</li>
                 ))}
               </ul>
             </div>

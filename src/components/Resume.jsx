@@ -1,16 +1,51 @@
-import { resume, site } from '../lib/content.js';
+import { useState } from 'react';
+import { resume, site, skills } from '../lib/content.js';
 import SectionTitle from './SectionTitle.jsx';
 
 const joinParts = (...parts) => parts.filter(Boolean).join(', ');
 
 export default function Resume() {
   const contactLines = [site.location, site.showPhone ? site.phone : '', site.email].filter(Boolean);
+  const [pdfStatus, setPdfStatus] = useState('idle'); // 'idle' | 'busy' | 'error'
+
+  // The PDF is built here in the browser from the same content as this page. The builder (and pdf-lib) is
+  // only downloaded when the button is pressed, so it adds nothing to the first page load.
+  async function downloadPdf() {
+    if (pdfStatus === 'busy') return;
+    setPdfStatus('busy');
+    try {
+      const { buildResumePdf, resumePdfFileName } = await import('../lib/resumePdf.js');
+      const bytes = await buildResumePdf({ site, resume, skills });
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = resumePdfFileName(site);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      setPdfStatus('idle');
+    } catch (error) {
+      console.error('Could not build the resume PDF', error);
+      setPdfStatus('error');
+    }
+  }
 
   return (
     <section id="resume" className="resume section">
       <SectionTitle title={resume.title} intro={resume.intro} />
 
       <div className="container">
+        <div className="resume-download" data-aos="fade-up">
+          <button type="button" className="btn-pill" onClick={downloadPdf} disabled={pdfStatus === 'busy'}>
+            <i className="bi bi-download" aria-hidden="true" />{' '}
+            {pdfStatus === 'busy' ? 'Preparing PDF…' : 'Download resume (PDF)'}
+          </button>
+          <p className="resume-download-note" role="status">
+            {pdfStatus === 'error' ? 'Sorry, the PDF could not be created. Please try again.' : ''}
+          </p>
+        </div>
+
         <div className="row">
           <div className="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <h3 className="resume-title">{resume.summary.title}</h3>

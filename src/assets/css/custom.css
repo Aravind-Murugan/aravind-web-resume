@@ -101,6 +101,36 @@ html {
   background: transparent;
 }
 
+/* "Download resume (PDF)" at the top of the Resume section */
+.resume .resume-download {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.resume .resume-download .btn-pill {
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.resume .resume-download .btn-pill:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.resume .resume-download .btn-pill:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent-color), transparent 55%);
+  outline-offset: 3px;
+}
+
+.resume .resume-download-note {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.resume .resume-download-note:empty {
+  margin: 0;
+}
+
 .link-button {
   padding: 0;
   border: 0;

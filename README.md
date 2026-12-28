@@ -8,6 +8,11 @@ BootstrapMade *MyResume* template and published to **GitHub Pages** with GitHub 
   carousel (it pauses on hover and focus, has a pause button and arrow-key control, and stays still if the visitor
   prefers reduced motion); "View all posts" opens the full list. `blog.latestCount` in `site.json` sets how many
   posts rotate in the carousel.
+- Resume PDF: the Resume section has a "Download resume (PDF)" button. The PDF is built in the visitor's browser
+  from the same content files (name, contact line, education, experience, skills, extra links; no blog posts), in a
+  one-page plain layout (`src/lib/resumePdf.js`, using `pdf-lib`, loaded only when the button is pressed). The phone
+  number is included only while `showPhone` is on in `site.json`. Because it reads the content files, an edit made in
+  `/admin` shows up in the PDF after the site is redeployed.
 - Content lives in data files, not in components: edit `src/content/*.json` and `src/content/blog/*.md`.
 - `/admin`: an in-browser editor that commits content changes to GitHub (see [Using /admin](#using-admin)).
 
@@ -94,7 +99,7 @@ by the workflow. To pre-fill them locally, copy `.env.example` to `.env` (never 
 | File | What it controls |
 | --- | --- |
 | `src/content/site.json` | Name, typed headline, images, contact details, social links, About text, stats, section titles, footer |
-| `src/content/resume.json` | Summary, education, professional experience |
+| `src/content/resume.json` | Summary, education, professional experience (education and experience also go into the downloadable PDF) |
 | `src/content/skills.json` | Skill groups (shown as chips, no percentages) |
 | `src/content/services.json` | The six service cards |
 | `src/content/blog/*.md` | Blog posts: YAML front matter (`title`, `date`, `tags`, `summary`, `repo`, `draft`) then Markdown |

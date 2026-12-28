@@ -98,7 +98,7 @@ by the workflow. To pre-fill them locally, copy `.env.example` to `.env` (never 
 
 | File | What it controls |
 | --- | --- |
-| `src/content/site.json` | Name, typed headline, images, contact details, social links, About text, stats, section titles, footer |
+| `src/content/site.json` | Name, typed headline, images, contact details, website address (printed in the resume PDF), social links, About text, stats, section titles, footer |
 | `src/content/resume.json` | Summary, education, professional experience (education and experience also go into the downloadable PDF) |
 | `src/content/skills.json` | Skill groups (shown as chips, no percentages) |
 | `src/content/services.json` | The six service cards |

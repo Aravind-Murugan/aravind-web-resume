@@ -389,12 +389,22 @@ async function render({ site, resume, skills }, scale) {
     }
   }
 
-  // ---- Additional links (everything in the social list except email, LinkedIn and GitHub) -----------------
+  // ---- Additional links: this website first, then the social list except email, LinkedIn and GitHub --------
   const shownInHeader = new Set(['linkedin.com', 'github.com']);
-  const extras = social.filter((item) => {
-    const target = linkTarget(item.url);
-    return target && !target.startsWith('mailto:') && !shownInHeader.has(hostOf(item.url));
-  });
+  const websiteTarget = linkTarget(site.website);
+  const websiteLink = websiteTarget.startsWith('http') ? [{ label: 'Website', url: websiteTarget }] : [];
+  const extras = [
+    ...websiteLink,
+    ...social.filter((item) => {
+      const target = linkTarget(item.url);
+      return (
+        target &&
+        !target.startsWith('mailto:') &&
+        !shownInHeader.has(hostOf(item.url)) &&
+        !(websiteLink.length && displayUrl(target) === displayUrl(websiteTarget)) // already listed above
+      );
+    }),
+  ];
   if (extras.length) {
     heading('Additional Links', 30 * scale);
     for (const item of extras) {

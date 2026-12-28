@@ -42,6 +42,9 @@ const siteSchema = {
     email: str('Email', { help: 'The contact form sends to this address.' }),
     phone: str('Phone'),
     showPhone: { type: 'boolean', label: 'Show my phone number on the public site' },
+    website: str('Website address', {
+      help: 'The address of this site (https://…). It is printed under "Additional Links" in the downloadable resume PDF. Leave it empty to leave it out.',
+    }),
     social: {
       type: 'list',
       label: 'Social links',

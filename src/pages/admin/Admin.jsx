@@ -81,6 +81,7 @@ function jsonProblems(key, data) {
       for (const [k, v] of Object.entries(value)) {
         if (k === 'icon' && v && !/^bi-[a-z0-9-]+$/.test(v)) out.push(`${trail} → icon "${v}" must look like bi-github.`);
         if (k === 'url' && v && !/^(https?:\/\/|mailto:)/i.test(v)) out.push(`${trail} → url "${v}" must start with https://, http:// or mailto:.`);
+        if (k === 'website' && v && !/^https?:\/\//i.test(v)) out.push(`${trail} → website "${v}" must start with https:// or http://.`);
         walk(v, `${trail} → ${k}`);
       }
     }
